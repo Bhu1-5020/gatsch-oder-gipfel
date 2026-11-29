@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useState } from "react";
 import ZielKachel from "../komponenten/ZielKachel.tsx";
 import { ausflugsziele } from "../daten/ausflugsdaten.ts";
 import useFetch from "../hooks/useFetch.ts";
@@ -36,6 +37,22 @@ function Startseite(): React.JSX.Element {
   // oder in einer Schleife aufgerufen werden dürfen (steht so im Kompendium Modul 04, Abschnitt 9.2).
   const wetter = useFetch<WetterAntwort[]>(adresse);
 
+  // ----- Tag-Auswahl -----
+  // aus dem Modul 4, Abschnitt3: useState merkt sich, welcher Tag gerade ausgewählt wird vom User
+  // tag ist der aktuelle Wert, setTag ist die Funktion, mit der man ihn ändern kann
+  // Startwert ist 0, das ist heute (Position 0 in den Wetter-Listen, wue in typen/wetter.ts).
+  // Muss wie useFetch vor den if-Abfragen unten stehen, weil es auch ein Hook ist.
+  const [tag, setTag] = useState<number>(0);
+
+  // event handle wird aufgerufen, wenn jemand in der Auswahlliste einen anderen Tag nimmt
+  // Name mit "handle" am Anfang, wie im Modul 04, Abschnitt 9.2 vorgegeben
+  // event.target.value ist immer ein Text (zB "3"), darum wandelt Number() ihn in eine Zahl um.
+  const handleTagAendern = (
+    event: React.ChangeEvent<HTMLSelectElement>,
+  ): void => {
+    setTag(Number(event.target.value));
+  };
+
   // ----- Die drei Zustände anzeigen (wie im Kompendium Modul 04, Abschnitt 4.4) -----
 
   // Zustand "lädt": Die Antwort von Open-Meteo API ist noch nicht da.
@@ -64,7 +81,41 @@ function Startseite(): React.JSX.Element {
   // Zustand "Erfolg": Die Wetterdaten sind da.
   // Welcher Tag angezeigt wird: Position 0 = heute (aus typen/wetter.ts).
   // Später wird dieser Wert aus der Tag-Auswahl kommen
-  const tag = 0;
+  // const tag = 0;
+
+  // Die Einträge für die Tag-Auswahl bauen, einen pro Vorhersage-Tag.
+  // Die Tage (zB "2026-11-29") stehen in daily.time und sind immer gleich für jedes Ausflugsziel,
+  // deshalb gleich vom ersten Ziel nehmen (Position 0).
+  // getDay() gibt mir den Wochentag als Zahl zurück: 0 = Sonntag, bis 6 = Samstag
+  // Mit dieser Zahl hole ich den Namen aus der Liste wochentage.
+  const wochentage = [
+    "Sonntag",
+    "Montag",
+    "Dienstag",
+    "Mittwoch",
+    "Donnerstag",
+    "Freitag",
+    "Samstag",
+  ];
+  const tagOptionen: ReactNode[] = [];
+  for (let i = 0; i < wetter.daten[0].daily.time.length; i++) {
+    const datum = new Date(wetter.daten[0].daily.time[i]);
+    let beschriftung = wochentage[datum.getDay()];
+    if (i === 0) {
+      beschriftung = "Heute";
+    }
+    if (i === 1) {
+      beschriftung = "Morgen";
+    }
+    tagOptionen.push(
+      // key: das Datum nehmen, weil es eindeutig ist
+      // Aus dem Skript: Nie die Position i als key nehmen Modul 04, Abschnitt 2.2
+      // value: die Position i, weil ich damit in den Wetter-Listen nachschaue
+      <option key={wetter.daten[0].daily.time[i]} value={i}>
+        {beschriftung}
+      </option>,
+    );
+  }
 
   const kacheln: ReactNode[] = [];
   // Hier brauchen wir die Position i als index, weil Open-Meteo die Antworten in derselben Reihenfolge schickt
@@ -87,6 +138,13 @@ function Startseite(): React.JSX.Element {
   return (
     <section>
       <h1>Wo ist es jetzt gerade schön?</h1>
+      {/* Es ist eine kontrollierte Auswahlliste wie im Skript Modul 04, Abschnitt 5.1:
+        value={tag} zeigt immer den Wert aus dem State, onChange meldet die Änderungen
+        label mit htmlFor="tag" gehört zur Liste mit id="tag". Auf den Text klicken wählt die Liste aus. */}
+      <label htmlFor="tag">Tag: </label>
+      <select id="tag" value={tag} onChange={handleTagAendern}>
+        {tagOptionen}
+      </select>
       <ul>{kacheln}</ul>
       {/* Muss ich laut Lizenz von Open-Meteo (CC BY 4.0) machen: Quelle nennen, wie in typen/wetter.ts.
           Hier ein normales <a>, weil es eine fremde Webseite ist. Link ist nur für Seiten innerhalb unserer App. */}
