@@ -13,7 +13,7 @@ import type { Ausflugsziel } from "../typen/ausflugsziel.ts";
 interface ZielKachelProps {
   ziel: Ausflugsziel;
 }
-function ZielKachel(props: ZielKachelProps) {
+function ZielKachel(props: ZielKachelProps): React.JSX.Element {
   // Adresse der Detailseite zusammenbauen, z. B. "/ziel/58". props.ziel.id heißt aus den props das ziel nehmen, und davon die id.
   // Die Nummer muss in die Adresse, weil die Detailseite dann daran erkennt, welches Ziel sie anzeigen soll (siehe auch Route "/ziel/:id" in App.tsx)
   const adresse = "/ziel/" + props.ziel.id;

@@ -1,5 +1,5 @@
 // Der Assistent für die Ausflugszeile(KI-Teil): Platzhalter, wird von dir (Bhuwan) gemacht
-function Assistent() {
+function Assistent(): React.JSX.Element {
   return (
     <section>
       <h1>Ausflugs-Assistent</h1>

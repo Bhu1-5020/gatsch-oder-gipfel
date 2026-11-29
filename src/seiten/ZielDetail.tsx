@@ -2,7 +2,7 @@ import { useParams } from "react-router-dom";
 
 // Detailseite für ein Ausflugsziel.
 // Die id kommt aus der Adresse: /ziel/rax → id = "Rax"
-function ZielDetail() {
+function ZielDetail(): React.JSX.Element {
   const { id } = useParams<{ id: string }>();
 
   return (

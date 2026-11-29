@@ -5,7 +5,8 @@ import Startseite from "./seiten/Startseite.tsx";
 import ZielDetail from "./seiten/ZielDetail.tsx";
 import Assistent from "./seiten/Assistent.tsx";
 
-function App() {
+function App(): React.JSX.Element {
+  // Rückgabetyp nachträglich ergänzt, weil das im Kompendium (Modul 4) so steht und ich das übersehen habe
   return (
     <>
       <header>

@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 
 // Hauptmenü. NavLink wechselt die Seite ohne Neuladen
 // und markiert den aktiven Link automatisch mit der Klasse "active".
-function Navigation() {
+function Navigation(): React.JSX.Element {
   return (
     <nav aria-label="Hauptnavigation">
       <ul>
