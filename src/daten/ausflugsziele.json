@@ -1,0 +1,1026 @@
+{
+  "regionen": [
+    {
+      "id": 1,
+      "name": "Wachau"
+    },
+    {
+      "id": 2,
+      "name": "Waldviertel"
+    },
+    {
+      "id": 3,
+      "name": "Weinviertel"
+    },
+    {
+      "id": 4,
+      "name": "Mostviertel & Moststraße"
+    },
+    {
+      "id": 5,
+      "name": "Ötscherland & Voralpen"
+    },
+    {
+      "id": 6,
+      "name": "Wienerwald"
+    },
+    {
+      "id": 7,
+      "name": "Thermenregion"
+    },
+    {
+      "id": 8,
+      "name": "Wiener Alpen"
+    },
+    {
+      "id": 9,
+      "name": "Marchfeld & Donau-Auen"
+    },
+    {
+      "id": 10,
+      "name": "Tullnerfeld & Wagram"
+    },
+    {
+      "id": 11,
+      "name": "Nibelungengau & Alpenvorland"
+    },
+    {
+      "id": 12,
+      "name": "Historisches Wien"
+    },
+    {
+      "id": 13,
+      "name": "Wiener Schloss- & Gartenlandschaften"
+    },
+    {
+      "id": 14,
+      "name": "Wiener Donauraum"
+    },
+    {
+      "id": 15,
+      "name": "Wiener Weinberge & Heurigenlandschaft"
+    }
+  ],
+  "ausflugsziele": [
+    {
+      "id": 1,
+      "name": "Burgruine Dürnstein",
+      "region": "Wachau",
+      "typ": "outdoor",
+      "breitengrad": 48.3978,
+      "laengengrad": 15.5219
+    },
+    {
+      "id": 2,
+      "name": "Burgruine Aggstein",
+      "region": "Wachau",
+      "typ": "outdoor",
+      "breitengrad": 48.3139,
+      "laengengrad": 15.4216
+    },
+    {
+      "id": 3,
+      "name": "Jauerling – Aussichtswarte",
+      "region": "Wachau",
+      "typ": "outdoor",
+      "breitengrad": 48.3398,
+      "laengengrad": 15.338
+    },
+    {
+      "id": 4,
+      "name": "Ferdinandswarte Unterbergern",
+      "region": "Wachau",
+      "typ": "outdoor",
+      "breitengrad": 48.3812,
+      "laengengrad": 15.5422
+    },
+    {
+      "id": 5,
+      "name": "Tausendeimerberg Spitz",
+      "region": "Wachau",
+      "typ": "outdoor",
+      "breitengrad": 48.3623,
+      "laengengrad": 15.4118
+    },
+    {
+      "id": 6,
+      "name": "Welterbesteig – Dürnstein–Krems",
+      "region": "Wachau",
+      "typ": "outdoor",
+      "breitengrad": 48.3875,
+      "laengengrad": 15.5414
+    },
+    {
+      "id": 7,
+      "name": "Stift Melk",
+      "region": "Wachau",
+      "typ": "indoor",
+      "breitengrad": 48.2286,
+      "laengengrad": 15.3319
+    },
+    {
+      "id": 8,
+      "name": "Stift Göttweig",
+      "region": "Wachau",
+      "typ": "indoor",
+      "breitengrad": 48.3665,
+      "laengengrad": 15.6124
+    },
+    {
+      "id": 9,
+      "name": "Blockheide Gmünd",
+      "region": "Waldviertel",
+      "typ": "outdoor",
+      "breitengrad": 48.7781,
+      "laengengrad": 14.9982
+    },
+    {
+      "id": 10,
+      "name": "Burg Rappottenstein",
+      "region": "Waldviertel",
+      "typ": "outdoor",
+      "breitengrad": 48.5121,
+      "laengengrad": 15.0878
+    },
+    {
+      "id": 11,
+      "name": "Nationalpark Thayatal – Hardegg",
+      "region": "Waldviertel",
+      "typ": "outdoor",
+      "breitengrad": 48.8446,
+      "laengengrad": 15.8599
+    },
+    {
+      "id": 12,
+      "name": "Naturpark Heidenreichsteiner Moor",
+      "region": "Waldviertel",
+      "typ": "outdoor",
+      "breitengrad": 48.86,
+      "laengengrad": 15.1359
+    },
+    {
+      "id": 13,
+      "name": "Ottensteiner Stausee",
+      "region": "Waldviertel",
+      "typ": "outdoor",
+      "breitengrad": 48.5991,
+      "laengengrad": 15.3216
+    },
+    {
+      "id": 14,
+      "name": "Nebelstein",
+      "region": "Waldviertel",
+      "typ": "outdoor",
+      "breitengrad": 48.6737,
+      "laengengrad": 14.7789
+    },
+    {
+      "id": 15,
+      "name": "Amethyst Welt Maissau – Amethyststollen",
+      "region": "Waldviertel",
+      "typ": "indoor",
+      "breitengrad": 48.5803,
+      "laengengrad": 15.8115
+    },
+    {
+      "id": 16,
+      "name": "UnterWasserReich Schrems – Ausstellung",
+      "region": "Waldviertel",
+      "typ": "indoor",
+      "breitengrad": 48.7941,
+      "laengengrad": 15.0853
+    },
+    {
+      "id": 17,
+      "name": "Windmühle Retz",
+      "region": "Weinviertel",
+      "typ": "outdoor",
+      "breitengrad": 48.7614,
+      "laengengrad": 15.9421
+    },
+    {
+      "id": 18,
+      "name": "Museumsdorf Niedersulz",
+      "region": "Weinviertel",
+      "typ": "outdoor",
+      "breitengrad": 48.4836,
+      "laengengrad": 16.6779
+    },
+    {
+      "id": 19,
+      "name": "Staatzer Burgruine",
+      "region": "Weinviertel",
+      "typ": "outdoor",
+      "breitengrad": 48.6766,
+      "laengengrad": 16.4896
+    },
+    {
+      "id": 20,
+      "name": "Wildpark Ernstbrunn",
+      "region": "Weinviertel",
+      "typ": "outdoor",
+      "breitengrad": 48.5457,
+      "laengengrad": 16.3443
+    },
+    {
+      "id": 21,
+      "name": "Buschberg – Naturpark Leiser Berge",
+      "region": "Weinviertel",
+      "typ": "outdoor",
+      "breitengrad": 48.5771,
+      "laengengrad": 16.3958
+    },
+    {
+      "id": 22,
+      "name": "Kellergasse Falkenstein",
+      "region": "Weinviertel",
+      "typ": "outdoor",
+      "breitengrad": 48.7215,
+      "laengengrad": 16.5847
+    },
+    {
+      "id": 23,
+      "name": "Therme Laa",
+      "region": "Weinviertel",
+      "typ": "indoor",
+      "breitengrad": 48.723,
+      "laengengrad": 16.3944
+    },
+    {
+      "id": 24,
+      "name": "Fossilienwelt Stetten – Ausstellung",
+      "region": "Weinviertel",
+      "typ": "indoor",
+      "breitengrad": 48.3674,
+      "laengengrad": 16.3599
+    },
+    {
+      "id": 25,
+      "name": "Tierpark Stadt Haag",
+      "region": "Mostviertel & Moststraße",
+      "typ": "outdoor",
+      "breitengrad": 48.1011,
+      "laengengrad": 14.555
+    },
+    {
+      "id": 26,
+      "name": "Tier- und Erlebnispark Buchenberg",
+      "region": "Mostviertel & Moststraße",
+      "typ": "outdoor",
+      "breitengrad": 47.9549,
+      "laengengrad": 14.7734
+    },
+    {
+      "id": 27,
+      "name": "Basilika Sonntagberg – Aussichtsbereich",
+      "region": "Mostviertel & Moststraße",
+      "typ": "outdoor",
+      "breitengrad": 47.9967,
+      "laengengrad": 14.762
+    },
+    {
+      "id": 28,
+      "name": "Stift Seitenstetten – Hofgarten",
+      "region": "Mostviertel & Moststraße",
+      "typ": "outdoor",
+      "breitengrad": 48.0358,
+      "laengengrad": 14.6555
+    },
+    {
+      "id": 29,
+      "name": "PanoramaGucker Hochkogelberg",
+      "region": "Mostviertel & Moststraße",
+      "typ": "outdoor",
+      "breitengrad": 48.035,
+      "laengengrad": 14.9304
+    },
+    {
+      "id": 30,
+      "name": "Erlebnisbad Amstetten – Freibad",
+      "region": "Mostviertel & Moststraße",
+      "typ": "outdoor",
+      "breitengrad": 48.1153,
+      "laengengrad": 14.8745
+    },
+    {
+      "id": 31,
+      "name": "MostBirnHaus",
+      "region": "Mostviertel & Moststraße",
+      "typ": "indoor",
+      "breitengrad": 48.1615,
+      "laengengrad": 14.8446
+    },
+    {
+      "id": 32,
+      "name": "Ostarrichi-Kulturhof",
+      "region": "Mostviertel & Moststraße",
+      "typ": "indoor",
+      "breitengrad": 48.057,
+      "laengengrad": 14.8539
+    },
+    {
+      "id": 33,
+      "name": "Ötschergräben",
+      "region": "Ötscherland & Voralpen",
+      "typ": "outdoor",
+      "breitengrad": 47.8427,
+      "laengengrad": 15.2372
+    },
+    {
+      "id": 34,
+      "name": "Lunzer See",
+      "region": "Ötscherland & Voralpen",
+      "typ": "outdoor",
+      "breitengrad": 47.854,
+      "laengengrad": 15.0533
+    },
+    {
+      "id": 35,
+      "name": "Hochkar",
+      "region": "Ötscherland & Voralpen",
+      "typ": "outdoor",
+      "breitengrad": 47.7154,
+      "laengengrad": 14.9184
+    },
+    {
+      "id": 36,
+      "name": "Erlebniswelt Mendlingtal",
+      "region": "Ötscherland & Voralpen",
+      "typ": "outdoor",
+      "breitengrad": 47.7424,
+      "laengengrad": 14.8841
+    },
+    {
+      "id": 37,
+      "name": "Gemeindealpe Mitterbach",
+      "region": "Ötscherland & Voralpen",
+      "typ": "outdoor",
+      "breitengrad": 47.813,
+      "laengengrad": 15.2497
+    },
+    {
+      "id": 38,
+      "name": "Annaberg – Hennesteck",
+      "region": "Ötscherland & Voralpen",
+      "typ": "outdoor",
+      "breitengrad": 47.8925,
+      "laengengrad": 15.3598
+    },
+    {
+      "id": 39,
+      "name": "Ötscher-Tropfsteinhöhle",
+      "region": "Ötscherland & Voralpen",
+      "typ": "indoor",
+      "breitengrad": 47.9098,
+      "laengengrad": 15.1899
+    },
+    {
+      "id": 40,
+      "name": "Haus der Wildnis Lunz",
+      "region": "Ötscherland & Voralpen",
+      "typ": "indoor",
+      "breitengrad": 47.8612,
+      "laengengrad": 15.0271
+    },
+    {
+      "id": 41,
+      "name": "Lainzer Tiergarten",
+      "region": "Wienerwald",
+      "typ": "outdoor",
+      "breitengrad": 48.1767,
+      "laengengrad": 16.2202
+    },
+    {
+      "id": 42,
+      "name": "Sophienalpe",
+      "region": "Wienerwald",
+      "typ": "outdoor",
+      "breitengrad": 48.2468,
+      "laengengrad": 16.2306
+    },
+    {
+      "id": 43,
+      "name": "Naturpark Sparbach",
+      "region": "Wienerwald",
+      "typ": "outdoor",
+      "breitengrad": 48.0767,
+      "laengengrad": 16.1869
+    },
+    {
+      "id": 44,
+      "name": "Steinhofgründe",
+      "region": "Wienerwald",
+      "typ": "outdoor",
+      "breitengrad": 48.2142,
+      "laengengrad": 16.2769
+    },
+    {
+      "id": 45,
+      "name": "Peilstein",
+      "region": "Wienerwald",
+      "typ": "outdoor",
+      "breitengrad": 48.0148,
+      "laengengrad": 16.0521
+    },
+    {
+      "id": 46,
+      "name": "Hagenbachklamm",
+      "region": "Wienerwald",
+      "typ": "outdoor",
+      "breitengrad": 48.3101,
+      "laengengrad": 16.2098
+    },
+    {
+      "id": 47,
+      "name": "Jubiläumswarte Wien",
+      "region": "Wienerwald",
+      "typ": "outdoor",
+      "breitengrad": 48.2213,
+      "laengengrad": 16.2657
+    },
+    {
+      "id": 48,
+      "name": "Stift Heiligenkreuz",
+      "region": "Wienerwald",
+      "typ": "indoor",
+      "breitengrad": 48.0551,
+      "laengengrad": 16.132
+    },
+    {
+      "id": 49,
+      "name": "Thermalbad Vöslau",
+      "region": "Thermenregion",
+      "typ": "outdoor",
+      "breitengrad": 47.9669,
+      "laengengrad": 16.2103
+    },
+    {
+      "id": 50,
+      "name": "Schlosspark Laxenburg",
+      "region": "Thermenregion",
+      "typ": "outdoor",
+      "breitengrad": 48.0581,
+      "laengengrad": 16.3585
+    },
+    {
+      "id": 51,
+      "name": "Rosarium Baden",
+      "region": "Thermenregion",
+      "typ": "outdoor",
+      "breitengrad": 48.0071,
+      "laengengrad": 16.2216
+    },
+    {
+      "id": 52,
+      "name": "Wasserleitungsweg Gumpoldskirchen",
+      "region": "Thermenregion",
+      "typ": "outdoor",
+      "breitengrad": 48.0454,
+      "laengengrad": 16.2778
+    },
+    {
+      "id": 53,
+      "name": "Anninger – Wilhelmswarte",
+      "region": "Thermenregion",
+      "typ": "outdoor",
+      "breitengrad": 48.0475,
+      "laengengrad": 16.2459
+    },
+    {
+      "id": 54,
+      "name": "Römertherme Baden",
+      "region": "Thermenregion",
+      "typ": "indoor",
+      "breitengrad": 48.0085,
+      "laengengrad": 16.2299
+    },
+    {
+      "id": 55,
+      "name": "Seegrotte Hinterbrühl",
+      "region": "Thermenregion",
+      "typ": "indoor",
+      "breitengrad": 48.0861,
+      "laengengrad": 16.2573
+    },
+    {
+      "id": 56,
+      "name": "Beethovenhaus Baden",
+      "region": "Thermenregion",
+      "typ": "indoor",
+      "breitengrad": 48.0077,
+      "laengengrad": 16.2328
+    },
+    {
+      "id": 57,
+      "name": "Schneeberg – Hochschneeberg",
+      "region": "Wiener Alpen",
+      "typ": "outdoor",
+      "breitengrad": 47.7603,
+      "laengengrad": 15.8343
+    },
+    {
+      "id": 58,
+      "name": "Rax – Bergstation",
+      "region": "Wiener Alpen",
+      "typ": "outdoor",
+      "breitengrad": 47.717,
+      "laengengrad": 15.7787
+    },
+    {
+      "id": 59,
+      "name": "Naturpark Hohe Wand – Skywalk",
+      "region": "Wiener Alpen",
+      "typ": "outdoor",
+      "breitengrad": 47.8301,
+      "laengengrad": 16.0485
+    },
+    {
+      "id": 60,
+      "name": "Myrafälle",
+      "region": "Wiener Alpen",
+      "typ": "outdoor",
+      "breitengrad": 47.9148,
+      "laengengrad": 15.9357
+    },
+    {
+      "id": 61,
+      "name": "Johannesbachklamm",
+      "region": "Wiener Alpen",
+      "typ": "outdoor",
+      "breitengrad": 47.7808,
+      "laengengrad": 16.038
+    },
+    {
+      "id": 62,
+      "name": "Semmering-Bahnwanderweg",
+      "region": "Wiener Alpen",
+      "typ": "outdoor",
+      "breitengrad": 47.6593,
+      "laengengrad": 15.8209
+    },
+    {
+      "id": 63,
+      "name": "Hutwisch – Aussichtswarte",
+      "region": "Wiener Alpen",
+      "typ": "outdoor",
+      "breitengrad": 47.4632,
+      "laengengrad": 16.2219
+    },
+    {
+      "id": 64,
+      "name": "Hermannshöhle Kirchberg",
+      "region": "Wiener Alpen",
+      "typ": "indoor",
+      "breitengrad": 47.6172,
+      "laengengrad": 15.9821
+    },
+    {
+      "id": 65,
+      "name": "Schloss Hof – Garten und Gutshof",
+      "region": "Marchfeld & Donau-Auen",
+      "typ": "outdoor",
+      "breitengrad": 48.2144,
+      "laengengrad": 16.9343
+    },
+    {
+      "id": 66,
+      "name": "Lobau – Dechantlacke",
+      "region": "Marchfeld & Donau-Auen",
+      "typ": "outdoor",
+      "breitengrad": 48.191,
+      "laengengrad": 16.4765
+    },
+    {
+      "id": 67,
+      "name": "Storchenreservat Marchegg",
+      "region": "Marchfeld & Donau-Auen",
+      "typ": "outdoor",
+      "breitengrad": 48.2819,
+      "laengengrad": 16.9064
+    },
+    {
+      "id": 68,
+      "name": "Braunsberg Hainburg",
+      "region": "Marchfeld & Donau-Auen",
+      "typ": "outdoor",
+      "breitengrad": 48.1533,
+      "laengengrad": 16.9578
+    },
+    {
+      "id": 69,
+      "name": "Römerstadt Carnuntum – Freilichtbereich",
+      "region": "Marchfeld & Donau-Auen",
+      "typ": "outdoor",
+      "breitengrad": 48.1135,
+      "laengengrad": 16.8614
+    },
+    {
+      "id": 70,
+      "name": "Nationalpark Donau-Auen – Stopfenreuth",
+      "region": "Marchfeld & Donau-Auen",
+      "typ": "outdoor",
+      "breitengrad": 48.1483,
+      "laengengrad": 16.8809
+    },
+    {
+      "id": 71,
+      "name": "Schloss Eckartsau – Innenbesichtigung",
+      "region": "Marchfeld & Donau-Auen",
+      "typ": "indoor",
+      "breitengrad": 48.1405,
+      "laengengrad": 16.7936
+    },
+    {
+      "id": 72,
+      "name": "Nationalparkzentrum Schloss Orth – Ausstellung",
+      "region": "Marchfeld & Donau-Auen",
+      "typ": "indoor",
+      "breitengrad": 48.1455,
+      "laengengrad": 16.6992
+    },
+    {
+      "id": 73,
+      "name": "Die Garten Tulln",
+      "region": "Tullnerfeld & Wagram",
+      "typ": "outdoor",
+      "breitengrad": 48.3296,
+      "laengengrad": 16.0347
+    },
+    {
+      "id": 74,
+      "name": "Schlosspark Grafenegg",
+      "region": "Tullnerfeld & Wagram",
+      "typ": "outdoor",
+      "breitengrad": 48.4286,
+      "laengengrad": 15.746
+    },
+    {
+      "id": 75,
+      "name": "Alchemistenpark Kirchberg am Wagram",
+      "region": "Tullnerfeld & Wagram",
+      "typ": "outdoor",
+      "breitengrad": 48.4351,
+      "laengengrad": 15.9024
+    },
+    {
+      "id": 76,
+      "name": "Aubad Tulln",
+      "region": "Tullnerfeld & Wagram",
+      "typ": "outdoor",
+      "breitengrad": 48.3321,
+      "laengengrad": 16.0786
+    },
+    {
+      "id": 77,
+      "name": "Donaualtarm Altenwörth",
+      "region": "Tullnerfeld & Wagram",
+      "typ": "outdoor",
+      "breitengrad": 48.3845,
+      "laengengrad": 15.8595
+    },
+    {
+      "id": 78,
+      "name": "Kellergasse Fels am Wagram",
+      "region": "Tullnerfeld & Wagram",
+      "typ": "outdoor",
+      "breitengrad": 48.438,
+      "laengengrad": 15.8186
+    },
+    {
+      "id": 79,
+      "name": "Stift Klosterneuburg",
+      "region": "Tullnerfeld & Wagram",
+      "typ": "indoor",
+      "breitengrad": 48.3072,
+      "laengengrad": 16.3262
+    },
+    {
+      "id": 80,
+      "name": "Egon Schiele Museum",
+      "region": "Tullnerfeld & Wagram",
+      "typ": "indoor",
+      "breitengrad": 48.333,
+      "laengengrad": 16.0527
+    },
+    {
+      "id": 81,
+      "name": "Maria Taferl – Panoramaterrasse",
+      "region": "Nibelungengau & Alpenvorland",
+      "typ": "outdoor",
+      "breitengrad": 48.2252,
+      "laengengrad": 15.1562
+    },
+    {
+      "id": 82,
+      "name": "EIBL Jet Türnitz",
+      "region": "Nibelungengau & Alpenvorland",
+      "typ": "outdoor",
+      "breitengrad": 47.916,
+      "laengengrad": 15.4528
+    },
+    {
+      "id": 83,
+      "name": "Viehofner Seen",
+      "region": "Nibelungengau & Alpenvorland",
+      "typ": "outdoor",
+      "breitengrad": 48.2207,
+      "laengengrad": 15.6467
+    },
+    {
+      "id": 84,
+      "name": "Muckenkogel Lilienfeld",
+      "region": "Nibelungengau & Alpenvorland",
+      "typ": "outdoor",
+      "breitengrad": 47.9806,
+      "laengengrad": 15.608
+    },
+    {
+      "id": 85,
+      "name": "Naturbadesee Persenbeug-Gottsdorf",
+      "region": "Nibelungengau & Alpenvorland",
+      "typ": "outdoor",
+      "breitengrad": 48.1918,
+      "laengengrad": 15.1067
+    },
+    {
+      "id": 86,
+      "name": "Pielachmündung bei Melk",
+      "region": "Nibelungengau & Alpenvorland",
+      "typ": "outdoor",
+      "breitengrad": 48.2343,
+      "laengengrad": 15.3556
+    },
+    {
+      "id": 87,
+      "name": "Museum Niederösterreich St. Pölten",
+      "region": "Nibelungengau & Alpenvorland",
+      "typ": "indoor",
+      "breitengrad": 48.2,
+      "laengengrad": 15.6309
+    },
+    {
+      "id": 88,
+      "name": "Schloss Artstetten",
+      "region": "Nibelungengau & Alpenvorland",
+      "typ": "indoor",
+      "breitengrad": 48.2427,
+      "laengengrad": 15.2026
+    },
+    {
+      "id": 89,
+      "name": "Ringstraße – Spaziergang",
+      "region": "Historisches Wien",
+      "typ": "outdoor",
+      "breitengrad": 48.2099,
+      "laengengrad": 16.3605
+    },
+    {
+      "id": 90,
+      "name": "Volksgarten",
+      "region": "Historisches Wien",
+      "typ": "outdoor",
+      "breitengrad": 48.208,
+      "laengengrad": 16.3618
+    },
+    {
+      "id": 91,
+      "name": "Wiener Stadtpark",
+      "region": "Historisches Wien",
+      "typ": "outdoor",
+      "breitengrad": 48.2048,
+      "laengengrad": 16.3797
+    },
+    {
+      "id": 92,
+      "name": "Burggarten",
+      "region": "Historisches Wien",
+      "typ": "outdoor",
+      "breitengrad": 48.2044,
+      "laengengrad": 16.3659
+    },
+    {
+      "id": 93,
+      "name": "Stephansdom",
+      "region": "Historisches Wien",
+      "typ": "indoor",
+      "breitengrad": 48.2085,
+      "laengengrad": 16.3731
+    },
+    {
+      "id": 94,
+      "name": "Naturhistorisches Museum",
+      "region": "Historisches Wien",
+      "typ": "indoor",
+      "breitengrad": 48.2053,
+      "laengengrad": 16.3598
+    },
+    {
+      "id": 95,
+      "name": "Haus des Meeres",
+      "region": "Historisches Wien",
+      "typ": "indoor",
+      "breitengrad": 48.1976,
+      "laengengrad": 16.353
+    },
+    {
+      "id": 96,
+      "name": "Haus der Musik",
+      "region": "Historisches Wien",
+      "typ": "indoor",
+      "breitengrad": 48.2038,
+      "laengengrad": 16.3731
+    },
+    {
+      "id": 97,
+      "name": "Schlosspark Schönbrunn mit Gloriette",
+      "region": "Wiener Schloss- & Gartenlandschaften",
+      "typ": "outdoor",
+      "breitengrad": 48.1783,
+      "laengengrad": 16.3087
+    },
+    {
+      "id": 98,
+      "name": "Tiergarten Schönbrunn",
+      "region": "Wiener Schloss- & Gartenlandschaften",
+      "typ": "outdoor",
+      "breitengrad": 48.1817,
+      "laengengrad": 16.3048
+    },
+    {
+      "id": 99,
+      "name": "Belvedere – Schlossgarten",
+      "region": "Wiener Schloss- & Gartenlandschaften",
+      "typ": "outdoor",
+      "breitengrad": 48.1939,
+      "laengengrad": 16.3804
+    },
+    {
+      "id": 100,
+      "name": "Botanischer Garten der Universität Wien",
+      "region": "Wiener Schloss- & Gartenlandschaften",
+      "typ": "outdoor",
+      "breitengrad": 48.1926,
+      "laengengrad": 16.3841
+    },
+    {
+      "id": 101,
+      "name": "Augarten",
+      "region": "Wiener Schloss- & Gartenlandschaften",
+      "typ": "outdoor",
+      "breitengrad": 48.2244,
+      "laengengrad": 16.3777
+    },
+    {
+      "id": 102,
+      "name": "Blumengärten Hirschstetten",
+      "region": "Wiener Schloss- & Gartenlandschaften",
+      "typ": "outdoor",
+      "breitengrad": 48.2388,
+      "laengengrad": 16.4738
+    },
+    {
+      "id": 103,
+      "name": "Palmenhaus Schönbrunn",
+      "region": "Wiener Schloss- & Gartenlandschaften",
+      "typ": "indoor",
+      "breitengrad": 48.1842,
+      "laengengrad": 16.3029
+    },
+    {
+      "id": 104,
+      "name": "Technisches Museum Wien",
+      "region": "Wiener Schloss- & Gartenlandschaften",
+      "typ": "indoor",
+      "breitengrad": 48.1909,
+      "laengengrad": 16.318
+    },
+    {
+      "id": 105,
+      "name": "Wiener Prater – Wurstelprater",
+      "region": "Wiener Donauraum",
+      "typ": "outdoor",
+      "breitengrad": 48.2156,
+      "laengengrad": 16.3996
+    },
+    {
+      "id": 106,
+      "name": "Grüner Prater – Hauptallee",
+      "region": "Wiener Donauraum",
+      "typ": "outdoor",
+      "breitengrad": 48.2088,
+      "laengengrad": 16.4058
+    },
+    {
+      "id": 107,
+      "name": "Donauinsel – Familienbadestrand",
+      "region": "Wiener Donauraum",
+      "typ": "outdoor",
+      "breitengrad": 48.2266,
+      "laengengrad": 16.4122
+    },
+    {
+      "id": 108,
+      "name": "Alte Donau – Bootsverleih",
+      "region": "Wiener Donauraum",
+      "typ": "outdoor",
+      "breitengrad": 48.2383,
+      "laengengrad": 16.4248
+    },
+    {
+      "id": 109,
+      "name": "Strandbad Gänsehäufel",
+      "region": "Wiener Donauraum",
+      "typ": "outdoor",
+      "breitengrad": 48.2295,
+      "laengengrad": 16.4304
+    },
+    {
+      "id": 110,
+      "name": "Donaupark",
+      "region": "Wiener Donauraum",
+      "typ": "outdoor",
+      "breitengrad": 48.2392,
+      "laengengrad": 16.4122
+    },
+    {
+      "id": 111,
+      "name": "CopaBeach",
+      "region": "Wiener Donauraum",
+      "typ": "outdoor",
+      "breitengrad": 48.2314,
+      "laengengrad": 16.4104
+    },
+    {
+      "id": 112,
+      "name": "Kunst Haus Wien – Museum Hundertwasser",
+      "region": "Wiener Donauraum",
+      "typ": "indoor",
+      "breitengrad": 48.2111,
+      "laengengrad": 16.3933
+    },
+    {
+      "id": 113,
+      "name": "Kahlenberg",
+      "region": "Wiener Weinberge & Heurigenlandschaft",
+      "typ": "outdoor",
+      "breitengrad": 48.2763,
+      "laengengrad": 16.3331
+    },
+    {
+      "id": 114,
+      "name": "Leopoldsberg",
+      "region": "Wiener Weinberge & Heurigenlandschaft",
+      "typ": "outdoor",
+      "breitengrad": 48.2782,
+      "laengengrad": 16.3452
+    },
+    {
+      "id": 115,
+      "name": "Nussberg",
+      "region": "Wiener Weinberge & Heurigenlandschaft",
+      "typ": "outdoor",
+      "breitengrad": 48.2687,
+      "laengengrad": 16.3438
+    },
+    {
+      "id": 116,
+      "name": "Heurigenort Grinzing",
+      "region": "Wiener Weinberge & Heurigenlandschaft",
+      "typ": "outdoor",
+      "breitengrad": 48.2563,
+      "laengengrad": 16.3406
+    },
+    {
+      "id": 117,
+      "name": "Cobenzl – Landgut",
+      "region": "Wiener Weinberge & Heurigenlandschaft",
+      "typ": "outdoor",
+      "breitengrad": 48.2638,
+      "laengengrad": 16.3225
+    },
+    {
+      "id": 118,
+      "name": "Stammersdorfer Kellergasse",
+      "region": "Wiener Weinberge & Heurigenlandschaft",
+      "typ": "outdoor",
+      "breitengrad": 48.3073,
+      "laengengrad": 16.4034
+    },
+    {
+      "id": 119,
+      "name": "Bisamberg – Elisabethhöhe",
+      "region": "Wiener Weinberge & Heurigenlandschaft",
+      "typ": "outdoor",
+      "breitengrad": 48.3208,
+      "laengengrad": 16.363
+    },
+    {
+      "id": 120,
+      "name": "Weingut Cobenzl – Kellerführung",
+      "region": "Wiener Weinberge & Heurigenlandschaft",
+      "typ": "indoor",
+      "breitengrad": 48.2644,
+      "laengengrad": 16.3199
+    }
+  ]
+}
