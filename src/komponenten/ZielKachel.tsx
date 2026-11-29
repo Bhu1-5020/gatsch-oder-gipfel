@@ -12,6 +12,10 @@ import type { Ausflugsziel } from "../typen/ausflugsziel.ts";
 // Vorteil: Vergisst man beim Verwenden der Kachel das Ziel, meldet TS sofort einen Fehler
 interface ZielKachelProps {
   ziel: Ausflugsziel;
+  // Die Kachel bekommt die fertigen Zahlen für einen TAg
+  // Welcher Tag gewählt ist, entscheidet die Startseite (die Kachel weiß das nicht)
+  temperatur: number; // höchste Temperatur des Tages in Grad Celsius
+  niederschlag: number; // Niederschlag am ganzen Tag in mm
 }
 function ZielKachel(props: ZielKachelProps): React.JSX.Element {
   // Adresse der Detailseite zusammenbauen, z. B. "/ziel/58". props.ziel.id heißt aus den props das ziel nehmen, und davon die id.
@@ -28,10 +32,12 @@ function ZielKachel(props: ZielKachelProps): React.JSX.Element {
       </h2>
       <p>{props.ziel.region}</p>
       <p>{props.ziel.typ}</p>
+      <p>Höchsttemperatur: {props.temperatur} °C</p>
+      <p>Niederschlag: {props.niederschlag} mm</p>
     </article>
   );
 }
 
-// ZielKachel auch für andere Dateien sichtbar/verwendbar machen!
+// ZielKachel auch für andere Dateien verwendbar machen!
 // "default", weil die Kachel die Hauptsache dieser Datei ist. Beim Holen schreibt man sie daher ohne { }.
 export default ZielKachel;
