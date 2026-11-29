@@ -72,12 +72,13 @@ function Startseite(): React.JSX.Element {
   for (let i = 0; i < ausflugsziele.length; i++) {
     kacheln.push(
       // key: React braucht bei Listen für jeden Eintrag eine eindeutige Nummer,
-      // weil es sonst beim Neu-Anzeigen nicht weiß, welcher Eintrag welcher ist.
+      // weil es sonst später nicht weiß, welcher Eintrag welcher ist.
       <li key={ausflugsziele[i].id}>
         <ZielKachel
           ziel={ausflugsziele[i]}
           temperatur={wetter.daten[i].daily.temperature_2m_max[tag]}
           niederschlag={wetter.daten[i].daily.precipitation_sum[tag]}
+          wetterCode={wetter.daten[i].daily.weather_code[tag]}
         />
       </li>,
     );

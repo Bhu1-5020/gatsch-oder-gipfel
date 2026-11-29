@@ -2,6 +2,7 @@
 // nur heißt es "to" statt "href". In einer App mit React Router nimmt man für Links immer Link (genauso wie NavLink in Navigation.tsx).
 //
 import { Link } from "react-router-dom";
+import { wetterCodeAlsText } from "../utils/wetterText.ts";
 
 // Nur der Bauplan für ein Ausflugsziel. Damit prüft TS beim Tippen,
 // ob wir die Felder richtig schreiben, z. B. "region" und nicht aus Versehen "regoin"
@@ -16,6 +17,7 @@ interface ZielKachelProps {
   // Welcher Tag gewählt ist, entscheidet die Startseite (die Kachel weiß das nicht)
   temperatur: number; // höchste Temperatur des Tages in Grad Celsius
   niederschlag: number; // Niederschlag am ganzen Tag in mm
+  wetterCode: number; // Zahl für die Wetterlage (WMO-Code), wird dann später in Text übersetzt
 }
 function ZielKachel(props: ZielKachelProps): React.JSX.Element {
   // Adresse der Detailseite zusammenbauen, z. B. "/ziel/58". props.ziel.id heißt aus den props das ziel nehmen, und davon die id.
@@ -32,6 +34,7 @@ function ZielKachel(props: ZielKachelProps): React.JSX.Element {
       </h2>
       <p>{props.ziel.region}</p>
       <p>{props.ziel.typ}</p>
+      <p>Wetter: {wetterCodeAlsText(props.wetterCode)}</p>
       <p>Höchsttemperatur: {props.temperatur} °C</p>
       <p>Niederschlag: {props.niederschlag} mm</p>
     </article>
