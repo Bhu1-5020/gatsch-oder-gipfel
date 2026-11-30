@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useState } from "react";
 import ZielKachel from "../komponenten/ZielKachel.tsx";
-import { ausflugsziele } from "../daten/ausflugsdaten.ts";
+import { ausflugsziele, regionen } from "../daten/ausflugsdaten.ts";
 import useFetch from "../hooks/useFetch.ts";
 import type { WetterAntwort } from "../typen/wetter.ts";
 
@@ -51,6 +51,18 @@ function Startseite(): React.JSX.Element {
     event: React.ChangeEvent<HTMLSelectElement>,
   ): void => {
     setTag(Number(event.target.value));
+  };
+
+  // ----- Regions-Auswahl -----
+  // useState merkt sich, welche Region gerade ausgewählt ist
+  // Als Startwert "alle" einstellen, dass am Anfang alle Ziele gezeigt werden
+  const [gewaehlteRegion, setGewaehlteRegion] = useState<string>("alle");
+
+  // den event-handler für die Regions-Liste, number() brauche ich hier nicht, weil region eh ein Text ist
+  const handleRegionAendern = (
+    event: React.ChangeEvent<HTMLSelectElement>,
+  ): void => {
+    setGewaehlteRegion(event.target.value);
   };
 
   // ----- Die drei Zustände anzeigen (wie im Kompendium Modul 04, Abschnitt 4.4) -----
@@ -116,24 +128,38 @@ function Startseite(): React.JSX.Element {
       </option>,
     );
   }
-
+  // Die Einträge für die Regions-Auswahl erstellen, insgesamt 15 Stück, aus ausflugsdaten.ts
+  const regionOptionen: ReactNode[] = [];
+  for (let i = 0; i < regionen.length; i++) {
+    regionOptionen.push(
+      // key: die id der Region, weil sie eindeutig ist
+      <option key={regionen[i].id} value={regionen[i].name}>
+        {regionen[i].name}
+      </option>,
+    );
+  }
   const kacheln: ReactNode[] = [];
   // Hier brauchen wir die Position i als index, weil Open-Meteo die Antworten in derselben Reihenfolge schickt
   // wie unsere Koordinaten: Antwort Nr. i gehört zu Ziel Nr. i, darum die for-Schleife
   for (let i = 0; i < ausflugsziele.length; i++) {
-    kacheln.push(
-      // key: React braucht bei Listen für jeden Eintrag eine eindeutige Nummer,
-      // weil es sonst später nicht weiß, welcher Eintrag welcher ist.
-      <li key={ausflugsziele[i].id}>
-        <ZielKachel
-          ziel={ausflugsziele[i]}
-          temperatur={wetter.daten[i].daily.temperature_2m_max[tag]}
-          niederschlag={wetter.daten[i].daily.precipitation_sum[tag]}
-          wetterCode={wetter.daten[i].daily.weather_code[tag]}
-        />
-      </li>,
-    );
-  }
+    if (
+      gewaehlteRegion === "alle" ||
+      ausflugsziele[i].region === gewaehlteRegion
+    ) {
+      kacheln.push(
+        // key: React braucht bei Listen für jeden Eintrag eine eindeutige Nummer,
+        // weil es sonst später nicht weiß, welcher Eintrag welcher ist.
+        <li key={ausflugsziele[i].id}>
+          <ZielKachel
+            ziel={ausflugsziele[i]}
+            temperatur={wetter.daten[i].daily.temperature_2m_max[tag]}
+            niederschlag={wetter.daten[i].daily.precipitation_sum[tag]}
+            wetterCode={wetter.daten[i].daily.weather_code[tag]}
+          />
+        </li>,
+      );
+    } // Ende vom if
+  } // Ende vom for
 
   return (
     <section>
@@ -144,6 +170,17 @@ function Startseite(): React.JSX.Element {
       <label htmlFor="tag">Tag: </label>
       <select id="tag" value={tag} onChange={handleTagAendern}>
         {tagOptionen}
+      </select>
+      {/* Zweite kontrollierte Auswahlliste, gleich gebaut wie die Tag-Auswahl.
+          Der erste Eintrag "Alle Regionen" steht fix hier, die 15 Regionen kommen aus regionOptionen. */}
+      <label htmlFor="region"> Region: </label>
+      <select
+        id="region"
+        value={gewaehlteRegion}
+        onChange={handleRegionAendern}
+      >
+        <option value="alle">Alle Regionen</option>
+        {regionOptionen}
       </select>
       <ul>{kacheln}</ul>
       {/* Muss ich laut Lizenz von Open-Meteo (CC BY 4.0) machen: Quelle nennen, wie in typen/wetter.ts.
