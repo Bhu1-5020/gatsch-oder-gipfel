@@ -1,6 +1,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { ausflugsziele } from "../daten/ausflugsdaten.ts";
 import type { Ausflugsziel } from "../typen/ausflugsziel.ts";
+import StundenWetterListe from "../komponenten/StundenWetterListe.tsx";
 
 // Detailseite für ein Ausflugsziel, wie skript Modul 04, Abschnitt 6.3
 // Die id kommt aus der Adresse, später aufpassen id ist text
@@ -29,7 +30,9 @@ function ZielDetail(): React.JSX.Element {
       <h1>{ziel.name}</h1>
       <p>{ziel.region}</p>
       <p>{ziel.typ}</p>
-      <p>Hier kommt dann noch das Wetter Stunde für Stunde hin.</p>
+      <h2>Wetter heute, Stunde für Stunde</h2>
+      {/* Eigene Komponente, die das Wetter lädt und anzeigt. Sie bekommt das gefundene Ziel als Prop. */}
+      <StundenWetterListe ziel={ziel} />
     </section>
   );
 }
