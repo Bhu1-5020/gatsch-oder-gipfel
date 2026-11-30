@@ -37,3 +37,18 @@ export interface TagesWetter {
 export interface WetterAntwort {
   daily: TagesWetter;
 }
+// Bauplan für die Wetterdaten pro Stunde, so wie sie die Open-Meteo API unter "hourly" schickt
+// Gleich machen wie bei TagesWetter: Jedes Feld ist eine Liste, und die Werte an derselben Position gehören zur selben Stunde.
+export interface StundenWetter {
+  time: string[]; // Uhrzeit, kommt so von API "2026-12-02T14:00"
+  weather_code: number[]; // Zahlencode für die Wetterlage in dieser Stunde, 0 = klar usw.
+  temperature_2m: number[]; // Temperatur zu dieser Stunde in Grad Celsius
+  precipitation: number[]; // Niederschlag in dieser Stunde in mm
+}
+
+// Bauplan für die Antwort von api mit stündlichen Daten für ein einziges Ausflugsziel
+// Weil nur ein Ort abgefragt wird, kommt diesmal keine Liste zurück, sondern eine einzelne Antwort
+// Deshalb später bei useFetch<StundenWetterAntwort> aufpassen: keine eckige Klammern
+export interface StundenWetterAntwort {
+  hourly: StundenWetter;
+}
