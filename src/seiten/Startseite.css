@@ -1,0 +1,10 @@
+/* Aussehen der Startseite. Klassennamen beginnen wieder überall mit "startseite"
+
+/* Die Liste mit allen Kacheln */
+.startseite-kacheln {
+  list-style: none;
+  padding: 0; /* den Einzug links weg, die Liste hat eh selbst einen Einzug */
+  display: flex; /* die Einträge nebeneinander statt untereinander */
+  flex-wrap: wrap; /* ist eine Zeile voll, geht es in der nächsten Zeile weiter */
+  gap: 16px;
+}

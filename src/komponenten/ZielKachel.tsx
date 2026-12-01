@@ -3,6 +3,7 @@
 //
 import { Link } from "react-router-dom";
 import { wetterCodeAlsText } from "../utils/wetterText.ts";
+import "./ZielKachel.css"; // CSS-Datei reinholen, so wie index.css in main.tsx
 
 // Nur der Bauplan für ein Ausflugsziel. Damit prüft TS beim Tippen,
 // ob wir die Felder richtig schreiben, z. B. "region" und nicht aus Versehen "regoin"
@@ -25,9 +26,11 @@ function ZielKachel(props: ZielKachelProps): React.JSX.Element {
   const adresse = "/ziel/" + props.ziel.id;
 
   // Ab hier steht, was angezeigt wird. Alles in geschwungenen Klammern { } ist ein Wert aus dem Code, alles andere ist normales HTML.
-  // <article> statt <div>, weil eine Kachel ein abgeschlossener Inhalt ist, der auch für sich allein Sinn ergibt.
+  // <article> statt <div>, weil die Kachel ein abgeschlossener Inhalt ist
+  // className="zielkachel" ist das class="..." aus HTML (in React heißt es className, Kompendium Modul 04, 2.1).
+  // Wie die Kachel aussieht, steht in ZielKachel.css.
   return (
-    <article>
+    <article className="zielkachel">
       {/* auf h2 ändern, weil die Seite schon eine h1-Überschrift hat. Richtige Überschriften-Struktur ist wichtig */}
       <h2>
         <Link to={adresse}>{props.ziel.name}</Link>

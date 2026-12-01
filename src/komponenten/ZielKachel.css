@@ -1,0 +1,21 @@
+/* Auf der Startseite eine Kachel definieren.
+   Klassennamen "zielkachel" am Anfang, weil die CSS-Klassen in der ganzen App gelten
+   und sie sonst verwechselt werden könnten (vgl. Skript Modul 04, 2.4) */
+
+.zielkachel {
+  width: 220px;
+  border: 1px solid #cccccc;
+  padding: 12px;
+  min-height: 190px; /* die Kacheln sind unterschiedlich hoch, so passe ich sie aneinander an */
+}
+
+/* Absätze p bissl verkleinern */
+.zielkachel p {
+  margin: 4px 0; /* 4px oben und unten, 0 links und rechts */
+}
+
+/* Das Ausflugsziel muss kleiner werden wenn es zu lang ist, sonst werden die Kacheln zu hoch
+   und brauchen bei lange Namen bis zu vier Zeilen. Und alle Kacheln müssten so hoch sein wie die hier. */
+.zielkachel h2 {
+  font-size: 18px;
+}
