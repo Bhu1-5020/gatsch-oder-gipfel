@@ -1,6 +1,7 @@
 import type React from "react";
 import type { AssistantFormData } from "../typen/AssistantFormData";
 import { useState } from "react";
+import "./AssistantForm.css";
 
 interface FormProps{
       onSubmit:(data:AssistantFormData)=>void ; 
@@ -31,8 +32,8 @@ function AssistantForm({onSubmit}:FormProps){
 
   return (
    <>
-   <form onSubmit={handleSubmit}>
-     <div>
+   <form onSubmit={handleSubmit} className="ausflug-form">
+     <div className="form-group" >
        <label >Von wo starten Sie ? :</label>
       <input 
       type="text"
@@ -41,7 +42,7 @@ function AssistantForm({onSubmit}:FormProps){
       onChange={handleInputChange}
       />
      </div>
-     <div>
+     <div className="form-group">
       <label >Ausflugtyp : </label>
       <select 
       name="ausflugstyp"
@@ -53,7 +54,7 @@ function AssistantForm({onSubmit}:FormProps){
             <option value="outdoor">Outdoor</option>
       </select>
       </div> 
-      <div>
+      <div className="form-group" >
             <label>Welche Aktivität interessiert Sie ? </label>
             <select 
             name="aktivitaet"
@@ -67,7 +68,7 @@ function AssistantForm({onSubmit}:FormProps){
                   <option value="familie">familie</option>
             </select>
       </div>
-       <div>
+       <div className="form-group">
             <label>Mit wem resisen Sie ? </label>
             <select 
             name="reisegruppe"
