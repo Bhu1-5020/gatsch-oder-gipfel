@@ -4,6 +4,7 @@ import ZielKachel from "../komponenten/ZielKachel.tsx";
 import { ausflugsziele, regionen } from "../daten/ausflugsdaten.ts";
 import useFetch from "../hooks/useFetch.ts";
 import type { WetterAntwort } from "../typen/wetter.ts";
+import "./Startseite.css"; // CSS reinholen
 
 // Übersicht: Später kommt hier Tag, Regions und indoor / outdoor als Auswahl rein,
 // und die Ausflugsziele mit Wetter (Wetter-Teil, mache ich, Martin)
@@ -182,7 +183,8 @@ function Startseite(): React.JSX.Element {
         <option value="alle">Alle Regionen</option>
         {regionOptionen}
       </select>
-      <ul>{kacheln}</ul>
+      {/* className statt class wie in HTML - Skript Modul 04, 2.1. Wie die Liste aussieht, kommt von Startseite.css. */}
+      <ul className="startseite-kacheln">{kacheln}</ul>
       {/* Muss ich laut Lizenz von Open-Meteo (CC BY 4.0) machen: Quelle nennen, wie in typen/wetter.ts.
           Hier ein normales <a>, weil es eine fremde Webseite ist. Link ist nur für Seiten innerhalb unserer App. */}
       <p>
