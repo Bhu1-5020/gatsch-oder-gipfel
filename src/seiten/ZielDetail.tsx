@@ -33,6 +33,11 @@ function ZielDetail(): React.JSX.Element {
       <h2>Wetter heute, Stunde für Stunde</h2>
       {/* Eigene Komponente, die das Wetter lädt und anzeigt. Sie bekommt das gefundene Ziel als Prop. */}
       <StundenWetterListe ziel={ziel} />
+      {/* Ich soll die Quelle nennen, das ist Bedingung für die freie Nutzung der API von Open-Meteo
+        Es soll überall stehen, wo wetter angezeigt wird */}
+      <p>
+        Wetterdaten: <a href="https://open-meteo.com/">Open-Meteo.com</a>
+      </p>
     </section>
   );
 }
