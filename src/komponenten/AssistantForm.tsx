@@ -1,5 +1,5 @@
 import type React from "react";
-import type { AssistantFormData } from "../typen/AssistantFormData";
+import type { AssistantFormData } from "../typen/AssistantType";
 import { useState } from "react";
 import "./AssistantForm.css";
 
