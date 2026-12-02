@@ -3,6 +3,7 @@ import useFetch from "../hooks/useFetch.ts";
 import { wetterCodeAlsText } from "../utils/wetterText.ts";
 import type { Ausflugsziel } from "../typen/ausflugsziel.ts";
 import type { StundenWetterAntwort } from "../typen/wetter.ts";
+import "./StundenWetterListe.css";
 
 // Zeigt das Wetter von heute Stunde für Stunde für EIN Ausflugsziel (auf der Detailseite).
 // Eigene Komponente, weil useFetch als Hook ganz oben stehen muss, vor jedem if
@@ -57,7 +58,7 @@ function StundenWetterListe(props: StundenWetterListeProps): React.JSX.Element {
   // Eine Tabelle, weil die Daten Zeilen (Stunden) und Spalten (Werte) haben.
   // <th> sind die Spaltenüberschriften. Screenreader lesen sie bei jeder Zelle mit vor.
   return (
-    <table>
+    <table className="stundenwetterliste">
       <thead>
         <tr>
           <th>Uhrzeit</th>

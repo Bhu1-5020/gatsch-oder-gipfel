@@ -1,0 +1,12 @@
+/* Aussehen der Wetter-Tabelle auf der Detailseite.*/
+
+.stundenwetterliste {
+  border-collapse: collapse; /* die Linien der Zellen fallen zu einer Linie zusammen, statt doppelt zu sein */
+}
+
+.stundenwetterliste th,
+.stundenwetterliste td {
+  border-bottom: 1px solid #cccccc; /* dünne hellgraue Linie unter jeder Zeile, damit man die Stunden auseinanderhält */
+  padding: 6px 16px;
+  text-align: left;
+}
