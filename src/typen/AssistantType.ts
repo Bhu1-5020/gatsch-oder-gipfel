@@ -1,4 +1,5 @@
-import type { TagesWetter } from "./wetter";
+import type { Ausflugsziel } from "./ausflugsziel";
+import type { TagesWetter, WetterAntwort } from "./wetter";
 
 // Form
 export interface AssistantFormData {
@@ -8,23 +9,10 @@ export interface AssistantFormData {
       reisegruppe:string;
       
 }
-
-// destination 
-export interface Destination {
-     id:number;
-     name:string;
-     region:string;
-     typ:string;
-     breitengrad: number;
-     laengengrad: number;
-
-}
-
 // destination and weather
-
 export interface DestinationWithWeather{
-      destination: Destination ;
-      weather: TagesWetter;
+      destination: Ausflugsziel ;
+      weather: WetterAntwort;
 }
 
 // Sending request 

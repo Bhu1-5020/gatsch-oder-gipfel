@@ -1,10 +1,11 @@
 import { useState } from "react";
 import AssistantForm from "../komponenten/AssistantForm";
-import type { AssistantFormData, Destination } from "../typen/AssistantType";
+import type { AssistantFormData} from "../typen/AssistantType";
 import "./Assistent.css"
 import { ausflugsziele } from "../daten/ausflugsdaten";
 import { useWeather } from "../hooks/useWeather";
 import type { Ausflugsziel } from "../typen/ausflugsziel";
+
 
 
 
@@ -17,20 +18,39 @@ function Assistent(): React.JSX.Element {
          aktivitaet:"",
          reisegruppe:"",
        });
-   const [ destination , setDestination] = useState<Destination[]>(ausflugsziele);
-  // const [filterDestination , setFilterDestination] = useState<Ausflugsziel[]>([]);
+   const [ destination , setDestination] = useState<Ausflugsziel[]>(ausflugsziele);
    const weather = useWeather(ausflugsziele);
 
+   
    const handleUserSubmit = async(data:AssistantFormData) => {
-
-     //filter Destination with indoor and outdoor
-       const filtered  = ausflugsziele.filter((ziel) =>{
-        return ziel.typ === data.ausflugstyp ;
-       });
-
+     setInputData(data);
       // destination with weather
-      console.log(weather.daten);
-      console.log(weather.fehler);
+      //Combine weather and destination using map
+      if(weather.daten){
+        const weatherData = weather.daten; 
+        const desitnationWithWeather = ausflugsziele.map((ziel , index) => {
+          return { destination : ziel , weather: weatherData[index]};
+        });
+    
+      //Filter destination with typ
+       const filterDestination = desitnationWithWeather.filter((item) => item.destination.typ === data.ausflugstyp);
+      
+       // Request to Gemini
+       const dataForGemini = filterDestination.map((item) => {
+           return {destination: item.destination , 
+            weather:item.weather.daily.time.map((date , index) => {
+              return {
+                datum:data,
+                temperaturMax: item.weather.daily.temperature_2m_max[index],
+                niederschlag: item.weather.daily.precipitation_sum[index],
+                wetterCode: item.weather.daily.weather_code[index]
+              };
+            }) };
+       });
+       console.log(dataForGemini);
+     
+      }
+      
   }
 
   return (
