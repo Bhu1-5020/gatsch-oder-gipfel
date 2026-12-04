@@ -1,5 +1,5 @@
 import type { Ausflugsziel } from "./ausflugsziel";
-import type { TagesWetter, WetterAntwort } from "./wetter";
+import type { WetterAntwort } from "./wetter";
 
 // Form
 export interface AssistantFormData {

@@ -2,6 +2,7 @@ import type React from "react";
 import type { AssistantFormData } from "../typen/AssistantType";
 import { useState } from "react";
 import "./AssistantForm.css";
+import { aktivitaeten } from "../daten/aktivitaeten";
 
 interface FormProps{
       onSubmit:(data:AssistantFormData)=>void ; 
@@ -15,9 +16,18 @@ function AssistantForm({onSubmit}:FormProps){
       reisegruppe:"",
      
    });   
+   
+   const activityOptions = formData.ausflugstyp === "indoor" ? aktivitaeten.indoor : aktivitaeten.outdoor;
+
   const handleSubmit = (e:React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
       onSubmit(formData);
+      // form reset after submit
+      formData.startort="";
+      formData.aktivitaet="";
+      formData.ausflugstyp="";
+      formData.reisegruppe=""
+      
   }
 
   const handleInputChange = (e:React.ChangeEvent<HTMLInputElement>) :void => {
@@ -34,14 +44,15 @@ function AssistantForm({onSubmit}:FormProps){
    <>
    <form onSubmit={handleSubmit} className="ausflug-form">
      <div className="form-group" >
-       <label >Von wo starten Sie ? :</label>
+       <label >Von wo starten Sie ? </label>
       <input 
       type="text"
       name="startort"
       value={formData.startort}
       onChange={handleInputChange}
-      placeholder="z.B wien , st.pölten oder baden"
+      placeholder="z.B wien , st.pölten , krems , mödling , baden"
       />
+     
      </div>
      <div className="form-group">
       <label >Ausflugtyp : </label>
@@ -50,7 +61,6 @@ function AssistantForm({onSubmit}:FormProps){
       value={formData.ausflugstyp}
       onChange={handleSelectChange} 
       >
-            <option value="egal">egal</option>
             <option value="indoor">Indoor</option>
             <option value="outdoor">Outdoor</option>
       </select>
@@ -63,10 +73,9 @@ function AssistantForm({onSubmit}:FormProps){
             onChange={handleSelectChange}
              >
                   <option value="">-------</option>
-                  <option value="wander">wander</option>
-                  <option value="natur">natur</option>
-                  <option value="kultur">kultur</option>
-                  <option value="familie">familie</option>
+                 {activityOptions.map((list) => (
+                  <option key={list} value={list}>{list}</option>
+                 ))}
             </select>
       </div>
        <div className="form-group">
@@ -77,9 +86,12 @@ function AssistantForm({onSubmit}:FormProps){
             onChange={handleSelectChange}
              >
                   <option value="alleine">Alleine</option>
+                  <option value="familie mit kinder">Familie mit kinder</option>
+                  <option value="familie ohne kinder">Familie ohne kinder</option>
                   <option value="paar">Paar</option>
-                  <option value="fmailie">Familie</option>
-                  <option value="kultur">Freunde</option>
+                  <option value="freunde">Freunde</option>
+                  <option value="gruppe">Gruppe</option>
+                  
             </select>
       </div>
       <button type="submit">Submit</button>
