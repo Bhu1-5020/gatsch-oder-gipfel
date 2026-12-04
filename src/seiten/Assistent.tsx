@@ -1,32 +1,34 @@
 import { useState } from "react";
 import AssistantForm from "../komponenten/AssistantForm";
-import type { AssistantFormData} from "../typen/AssistantType";
+import type { AssistantFormData, GeminiResponse} from "../typen/AssistantType";
 import "./Assistent.css"
 import { ausflugsziele } from "../daten/ausflugsdaten";
 import { useWeather } from "../hooks/useWeather";
-import type { Ausflugsziel } from "../typen/ausflugsziel";
-
+//import type { Ausflugsziel } from "../typen/ausflugsziel";
+import { geminiKompletierung } from "../services/geminiService";
 
 
 
 // Der Assistent für die Ausflugszeile(KI-Teil): Platzhalter, wird von dir (Bhuwan) gemacht
 function Assistent(): React.JSX.Element {
 
-   const [inputData , setInputData] = useState<AssistantFormData>({
-         startort:"",
-         ausflugstyp:"",
-         aktivitaet:"",
-         reisegruppe:"",
-       });
-   const [ destination , setDestination] = useState<Ausflugsziel[]>(ausflugsziele);
-   const weather = useWeather(ausflugsziele);
 
+   const [geminiResult , setGeminiResult] = useState<GeminiResponse | null>(null);
+   const weather = useWeather(ausflugsziele);
+   
+   const [isLoading , setIsLoading] = useState<boolean>(false);
+   const [error , setError] = useState<string | null>(null);
    
    const handleUserSubmit = async(data:AssistantFormData) => {
-     setInputData(data);
-      // destination with weather
+      setError(null) ;
+      setGeminiResult(null);
+        
+      
+      try {
+        setIsLoading(true);
+        // destination with weather
       //Combine weather and destination using map
-      if(weather.daten){
+        if(weather.daten){
         const weatherData = weather.daten; 
         const desitnationWithWeather = ausflugsziele.map((ziel , index) => {
           return { destination : ziel , weather: weatherData[index]};
@@ -40,18 +42,24 @@ function Assistent(): React.JSX.Element {
            return {destination: item.destination , 
             weather:item.weather.daily.time.map((date , index) => {
               return {
-                datum:data,
+                datum:date,
                 temperaturMax: item.weather.daily.temperature_2m_max[index],
                 niederschlag: item.weather.daily.precipitation_sum[index],
                 wetterCode: item.weather.daily.weather_code[index]
               };
             }) };
        });
-       console.log(dataForGemini);
-     
+        const result = await geminiKompletierung({formData: data , destination:dataForGemini});
+        setGeminiResult(result);
       }
-      
-  }
+        
+      } catch (error) {
+        setError ( error instanceof Error ? error.message : "Ein Fehler ist aufgetreten.");
+      } finally{
+        setIsLoading(false);
+      }
+
+     }
 
   return (
     <section className="assistent-section" >
@@ -60,9 +68,24 @@ function Assistent(): React.JSX.Element {
       <div>
         <AssistantForm onSubmit={handleUserSubmit}/>
         </div>
-        
+        <div>
+           {isLoading && <p>KI erstellt Ihre Empfehlungen...</p>}
+            {error && <p>{error}</p>}
+        </div>
       <div>
-        
+        {geminiResult && (
+          <div>
+            <h2>{geminiResult.intro}</h2>
+            {geminiResult.recommendations.map((z , index)=>(
+              <div key={index} >
+                 <h4>{z.name}</h4>
+                 <p>{z.region}</p>
+                 <p>{z.reason}</p>
+                 <p>{z.weatherSummary}</p>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

@@ -40,6 +40,7 @@ function AssistantForm({onSubmit}:FormProps){
       name="startort"
       value={formData.startort}
       onChange={handleInputChange}
+      placeholder="z.B wien , st.pölten oder baden"
       />
      </div>
      <div className="form-group">

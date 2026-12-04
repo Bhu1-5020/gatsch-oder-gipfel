@@ -21,3 +21,17 @@ export interface SendingRequest {
       formData: AssistantFormData;
       destinations: DestinationWithWeather[];
 }
+
+//Gemini Response 
+
+export interface GeminiRecommendation {
+  name: string;
+  region: string;
+  reason: string;
+  weatherSummary: string;
+}
+
+export interface GeminiResponse {
+  intro: string;
+  recommendations: GeminiRecommendation[];
+}
