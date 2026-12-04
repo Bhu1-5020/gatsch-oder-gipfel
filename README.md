@@ -83,7 +83,7 @@ Als KI-Modell wird `gemini-3.1-flash-lite` verwendet.
 
 ## KI-Einsatz
 
-###Martin hat Claude (Anthropic, Claude-App) als Lern- und Programmierhilfe verwendet:
+### Martin hat Claude (Anthropic, Claude-App) als Lern- und Programmierhilfe verwendet:
 
 - Diskussionen zu den einzelnen Erklärungen bzw. Vorgaben bei der Vorgehensweise aus Kompendiums / Skripts --> Hilfe beim Verstehen
 - Recherche der Ausflugsziele und Koordinaten (OpenStreetMap/Nominatim)
@@ -91,8 +91,8 @@ Als KI-Modell wird `gemini-3.1-flash-lite` verwendet.
 
 Die Erklärungen haben mir beim Einstieg in React sehr geholfen, waren aber nicht immer ganz fehlerfrei. Den Code habe ich selbst in VS Code getippt, kommentiert, mit `npm run build` und im Browser getestet und in kleinen Happen committet. Wichtig war mir, dass ich den Code auch selbst verstehe und erklären kann.
 
-###Bhuwan
-Für die Entwicklung des Projekts wurde ChatGPT als Lern- und Programmierhilfe zum Testen von Funktionen, zur Fehlersuche (Debugging), zur Lösung von Programmierfehlern sowie zur Übersetzung und sprachlichen Verbesserung von Texten eingesetzt
+### Bhuwan
+ - Für die Entwicklung des Projekts wurde ChatGPT als Lern- und Programmierhilfe zum Testen von Funktionen, zur Fehlersuche (Debugging), zur Lösung von Programmierfehlern sowie zur Übersetzung und sprachlichen Verbesserung von Texten eingesetzt
 
 ## Abweichungen vom Studienheft/Kompendium
 
