@@ -14,9 +14,9 @@ Die App hat drei Seiten:
 
 1. Startseite: Wetterübersicht für heute und die nächsten sechs Tage, filterbar nach Tag und Region.
 2. Ziel-Detail: Wetter am jeweiligen Ausflugsziel für heute, Stunde für Stunde.
-3. KI-Ausflugsassistent: Vorschläge anhand von Startort, Ausflugstyp, Aktivität und Reisegruppe. [Bhuwan: kurz beschreiben, was der Assistent genau zurückgibt]
+3. KI-Ausflugsassistent: Die Google Gemini API analysiert Benutzerpräferenzen, Wetterdaten und Ausflugsziele, um passende Ausflugsempfehlungen mit kurzer Begründung zu erstellen
 
-Gedacht ist die App für Menschen, die von Wien aus einen Tagesausflug planen, egal ob Familien, Wandergruppen oder Leute ohne Auto. Alle Ziele sind in etwa zwei Stunden oder weniger erreichbar.
+Gedacht ist die App für Menschen, die von Wien aus einen Tagesausflug planen, egal ob Familien oder Wandergruppen.
 
 ## Installation
 
@@ -34,6 +34,15 @@ npm run dev
 Danach die im Terminal angezeigte Adresse im Browser öffnen (meist http://localhost:5173).
 
 Für die Wetterdaten braucht man keinen API-Schlüssel. Für den KI-Assistenten muss im Projektordner eine `.env`-Datei mit einem eigenen API-Schlüssel angelegt werden.
+
+Für den KI-Assistenten wird ein eigener Google Gemini API-Schlüssel benötigt.
+
+Im Projektordner eine `.env`-Datei anlegen:
+
+VITE_GEMINI_API_KEY=DEIN_API_SCHLÜSSEL
+
+Der API-Schlüssel kann über Google AI Studio erstellt werden.
+Als KI-Modell wird `gemini-3.1-flash-lite` verwendet.
 
 ## Verwendete Technologien und APIs
 
@@ -64,19 +73,26 @@ Für die Wetterdaten braucht man keinen API-Schlüssel. Für den KI-Assistenten 
 ### Bhuwan Thapa (GitHub: Bhu1-5020) - KI-Teil
 
 - Projekt-Setup (Vite, React Router)
-- KI-Ausflugsassistent: Formular, [Bhuwan: ergänzen, z. B. KI-Anfrage mit Streaming, Anzeige der Antwort]
-- Styling der App [Bhuwan: ergänzen]
-- README: KI-Einsatz in der Anwendung [Bhuwan: ergänzen]
+- Entwicklung des KI-Ausflugsassistenten mit Benutzerformular
+- Implementierung des Service geminiService zur Kommunikation mit der Google Gemini API
+- Entwicklung des Custom Hooks useWeather für KI-Empfehlungen
+- Zusammenführung von Benutzerpräferenzen, Wetterdaten und Ausflugszielinformationen für die KI-Anfrage
+- Anzeige der KI-generierten Empfehlungen inklusive Begründung und Wetterzusammenfassung
+- Styling des KI-Assistenten, der Formulare und der Ergebnisansicht
+- README: Dokumentation des KI-Einsatzes und der Gemini-API-Integration
 
 ## KI-Einsatz
 
-Martin hat Claude (Anthropic, Claude-App) als Lern- und Programmierhilfe verwendet:
+###Martin hat Claude (Anthropic, Claude-App) als Lern- und Programmierhilfe verwendet:
 
 - Diskussionen zu den einzelnen Erklärungen bzw. Vorgaben bei der Vorgehensweise aus Kompendiums / Skripts --> Hilfe beim Verstehen
 - Recherche der Ausflugsziele und Koordinaten (OpenStreetMap/Nominatim)
 - Code-Vorschläge in kleinen Schritten
 
 Die Erklärungen haben mir beim Einstieg in React sehr geholfen, waren aber nicht immer ganz fehlerfrei. Den Code habe ich selbst in VS Code getippt, kommentiert, mit `npm run build` und im Browser getestet und in kleinen Happen committet. Wichtig war mir, dass ich den Code auch selbst verstehe und erklären kann.
+
+###Bhuwan
+Für die Entwicklung des Projekts wurde ChatGPT als Lern- und Programmierhilfe zum Testen von Funktionen, zur Fehlersuche (Debugging), zur Lösung von Programmierfehlern sowie zur Übersetzung und sprachlichen Verbesserung von Texten eingesetzt
 
 ## Abweichungen vom Studienheft/Kompendium
 
