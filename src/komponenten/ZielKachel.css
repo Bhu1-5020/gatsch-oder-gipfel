@@ -2,11 +2,15 @@
    Klassennamen "zielkachel" am Anfang, weil die CSS-Klassen in der ganzen App gelten
    und sie sonst verwechselt werden könnten (vgl. Skript Modul 04, 2.4) */
 
+/* Ecken, Schatten und Blau wie bei Bhuwans Formular, damit die App einheitlich aussieht.
+   border-radius, box-shadow und :hover sind normales CSS, nicht aus dem Kompendium. */
 .zielkachel {
   width: 220px;
-  border: 1px solid #cccccc;
   padding: 12px;
-  min-height: 190px; /* die Kacheln sind unterschiedlich hoch, so passe ich sie aneinander an */
+  min-height: 210px; /* die Kacheln sind unterschiedlich hoch, so passe ich sie aneinander an */
+  background-color: #ffffff; /* weiß auf dem hellgrauen Hintergrund */
+  border-radius: 12px; /* abgerundete Ecken */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* weicher Schatten statt Rahmen */
 }
 
 /* Absätze p bissl verkleinern */
@@ -14,8 +18,19 @@
   margin: 4px 0; /* 4px oben und unten, 0 links und rechts */
 }
 
-/* Das Ausflugsziel muss kleiner werden wenn es zu lang ist, sonst werden die Kacheln zu hoch
-   und brauchen bei lange Namen bis zu vier Zeilen. Und alle Kacheln müssten so hoch sein wie die hier. */
+/* Das Ausflugsziel muss kleiner geschrieben werden wenn es zu lang ist, sonst werden die Kacheln zu hoch
+   und brauchen bei lange Namen zu viele Zeilen. Und alle Kacheln müssten so hoch sein wie die hier. */
 .zielkachel h2 {
   font-size: 18px;
+}
+
+/* Den Namen des Ziels immer im selben blau halten, sonst werden sie lila wenn man sie einmal geklickt hat und das ist schiach */
+.zielkachel h2 a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+/* dem user mit hoover klar machen, dass man auf die Ausflugsziele klicken kann (Link anzeigen) */
+.zielkachel h2 a:hover {
+  text-decoration: underline;
 }

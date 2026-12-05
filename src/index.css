@@ -1,0 +1,7 @@
+/* Angleichen an Bhuwan´s schöneres Layout. Die index.css gilt für die gesamte App, (siehe Skript Modul 04, 1.5. 
+Nur Schrift und Farben. */
+body {
+  font-family: system-ui, sans-serif; /* die übliche Windows schrift */
+  background-color: #f5f6f8;
+  color: #222222;
+}

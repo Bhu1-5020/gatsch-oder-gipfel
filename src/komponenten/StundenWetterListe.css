@@ -1,12 +1,19 @@
 /* Aussehen der Wetter-Tabelle auf der Detailseite.*/
 
 .stundenwetterliste {
-  border-collapse: collapse; /* die Linien der Zellen fallen zu einer Linie zusammen, statt doppelt zu sein */
+  border-collapse: collapse;
+  background-color: #ffffff; /* Hintergrund der Kacheln weiß, wie bei Bhuwan*/
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* weicherer Schatten wie bei den Kacheln */
 }
 
 .stundenwetterliste th,
 .stundenwetterliste td {
-  border-bottom: 1px solid #cccccc; /* dünne hellgraue Linie unter jeder Zeile, damit man die Stunden auseinanderhält */
+  border-bottom: 1px solid #cccccc; /* dünne striche unter den Wetterdaten pro Stunde, damit man sie gut auseinanderhalten kann */
   padding: 6px 16px;
   text-align: left;
+}
+
+/* Kopfzeile leicht grau, soll sich etwas von den Wetterdaten pro Stunde abheben */
+.stundenwetterliste th {
+  background-color: #f0f2f5;
 }
