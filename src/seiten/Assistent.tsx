@@ -4,7 +4,6 @@ import type { AssistantFormData, GeminiResponse} from "../typen/AssistantType";
 import "./Assistent.css"
 import { ausflugsziele } from "../daten/ausflugsdaten";
 import { useWeather } from "../hooks/useWeather";
-//import type { Ausflugsziel } from "../typen/ausflugsziel";
 import { geminiKompletierung } from "../services/geminiService";
 
 
@@ -72,12 +71,12 @@ function Assistent(): React.JSX.Element {
            {isLoading && <p>KI erstellt Ihre Empfehlungen...</p>}
             {error && <p>{error}</p>}
         </div>
-      <div>
+      <div className="recommendation" >
         {geminiResult && (
           <div>
-            <h2>{geminiResult.intro}</h2>
+            <h3>{geminiResult.intro}</h3>
             {geminiResult.recommendations.map((z , index)=>(
-              <div key={index} >
+              <div key={z.name} className="recommendation-card" >
                  <h4>{z.name}</h4>
                  <p>{z.region}</p>
                  <p>{z.reason}</p>
