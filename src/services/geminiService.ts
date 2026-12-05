@@ -12,6 +12,13 @@ export async function geminiKompletierung(requestData:SendingRequest):Promise<Ge
         ${JSON.stringify(requestData)}
         
         Answer in German.
+        IMPORTANT RULES:
+       - Recommend destinations ONLY from the provided destination list.
+       - Never invent destinations or suggest places outside this list.
+       - All recommendations must be from Vienna or Lower Austria.
+       - Use the user's starting location to prioritize nearby destinations.
+       - If the starting location is empty or missing, still recommend only destinations from the provided list.
+       - Never suggest international destinations
         
         Give exactly 3 suitable recommendations.
 
