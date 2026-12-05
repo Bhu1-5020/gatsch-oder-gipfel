@@ -1,6 +1,6 @@
 import type { GeminiResponse, SendingRequest } from "../typen/AssistantType";
      
-export async function geminiKompletierung(requestData:unknown):Promise<GeminiResponse> {
+export async function geminiKompletierung(requestData:SendingRequest):Promise<GeminiResponse> {
 
        const url:string = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent";
        const api_key = import.meta.env.VITE_GEMINI_API_KEY as string ; 
@@ -10,17 +10,27 @@ export async function geminiKompletierung(requestData:unknown):Promise<GeminiRes
 
         Analyze the following user and destination data:
         ${JSON.stringify(requestData)}
+        
+        Answer in German.
+        
+        Give exactly 3 suitable recommendations.
+
+        For every recommendation:
+        - name: Destination name.
+        - region: Short region name.
+        - reason: Maximum 2 short sentences explaining why it is suitable.
+        - weatherSummary: Maximum 1 short sentence describing the weather.
 
          Return your recommendations in this JSON format:
 
        {
-       "intro": "A short introduction",
-        "recommendations": [
-      {
-      "name": "Destination name",
-      "region": "Destination region",
-      "reason": "Why this destination is suitable",
-      "weatherSummary": "Short weather summary"
+          "intro": "Natur erleben rund um Krems",
+            "recommendations": [
+         {
+         "name": "Burgruine Dürnstein",
+         "region": "Wachau",
+         "reason": "Schöne Wanderung mit einem beeindruckenden Ausblick über die Wachau.",
+         "weatherSummary": "Überwiegend trocken, etwa 5–8 °C."
          }
         ]
        }
@@ -58,8 +68,7 @@ export async function geminiKompletierung(requestData:unknown):Promise<GeminiRes
               const data = await response.json();
               const geminiText = data.candidates[0].content.parts[0].text;
               const result = JSON.parse(geminiText);
-             //  console.log("Complete Gemini response:", data);
-               return result
+              return result
        } catch (error) {
                console.error(error);
                throw error;

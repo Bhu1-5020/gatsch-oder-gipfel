@@ -1,6 +1,6 @@
 import { useState } from "react";
 import AssistantForm from "../komponenten/AssistantForm";
-import type { AssistantFormData, GeminiResponse} from "../typen/AssistantType";
+import type { AssistantFormData, GeminiResponse, SendingRequest} from "../typen/AssistantType";
 import "./Assistent.css"
 import { ausflugsziele } from "../daten/ausflugsdaten";
 import { useWeather } from "../hooks/useWeather";
@@ -17,6 +17,7 @@ function Assistent(): React.JSX.Element {
    
    const [isLoading , setIsLoading] = useState<boolean>(false);
    const [error , setError] = useState<string | null>(null);
+   
    
    const handleUserSubmit = async(data:AssistantFormData) => {
       setError(null) ;
@@ -39,16 +40,17 @@ function Assistent(): React.JSX.Element {
        // Request to Gemini
        const dataForGemini = filterDestination.map((item) => {
            return {destination: item.destination , 
-            weather:item.weather.daily.time.map((date , index) => {
-              return {
-                datum:date,
+            weather:item.weather.daily.time.map((date , index) => ({
+               datum:date,
                 temperaturMax: item.weather.daily.temperature_2m_max[index],
                 niederschlag: item.weather.daily.precipitation_sum[index],
                 wetterCode: item.weather.daily.weather_code[index]
-              };
-            }) };
+            }) 
+          )};
        });
-        const result = await geminiKompletierung({formData: data , destination:dataForGemini});
+
+       const requestSending: SendingRequest = {formData:data , destinations:dataForGemini};
+       const result = await geminiKompletierung(requestSending );
         setGeminiResult(result);
       }
         
@@ -68,10 +70,13 @@ function Assistent(): React.JSX.Element {
         <AssistantForm onSubmit={handleUserSubmit}/>
         </div>
         <div>
+           {/*Loading*/}
            {isLoading && <p>KI erstellt Ihre Empfehlungen...</p>}
+              {/*error*/}
             {error && <p>{error}</p>}
         </div>
       <div className="recommendation" >
+          {/*success*/}
         {geminiResult && (
           <div>
             <h3>{geminiResult.intro}</h3>

@@ -1,5 +1,5 @@
 import type { Ausflugsziel } from "./ausflugsziel";
-import type { WetterAntwort } from "./wetter";
+
 
 // Form
 export interface AssistantFormData {
@@ -12,7 +12,12 @@ export interface AssistantFormData {
 // destination and weather
 export interface DestinationWithWeather{
       destination: Ausflugsziel ;
-      weather: WetterAntwort;
+      weather: {
+            datum: string, 
+            temperaturMax:number;
+            niederschlag:number;
+            wetterCode:number;
+      }[];
 }
 
 // Sending request 
